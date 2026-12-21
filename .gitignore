@@ -2,3 +2,7 @@
 node_modules/
 .DS_Store
 Thumbs.db
+/RMC Data/
+/output/playwright/
+/output/RMC-Website.zip
+/.playwright-cli/
