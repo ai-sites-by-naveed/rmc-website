@@ -1,6 +1,16 @@
-import {writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {icon} from './icons.mjs'
 import {services, supplies, contact} from './content.mjs'
+
+// Pages can serve a new document while a browser still has older CSS or JS.
+function versionedAsset(path) {
+  const source = readFileSync(new URL('../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+  const version = createHash('sha256').update(source).digest('hex').slice(0, 12)
+  return path + '?v=' + version
+}
+const stylesheet = versionedAsset('styles/main.css')
+const script = versionedAsset('scripts/main.js')
 
 const esc = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const phone = n => `<a href="tel:+92${n.slice(1).replace('-', '')}">${n}</a>`
@@ -107,8 +117,8 @@ function page(name, title, description, content, hasViewer = false) {
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/main.css">
-  <script src="scripts/main.js" defer></script>
+  <link rel="stylesheet" href="${stylesheet}">
+  <script src="${script}" defer></script>
 </head>
 <body>${header(file)}
   <main id="main-content" tabindex="-1">${content}

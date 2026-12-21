@@ -31,5 +31,6 @@ const drawings = {
 
 export function icon(name) {
   const art = drawings[name]
-  return `<svg aria-hidden="true" class="${art ? 'drawing' : 'icon'}" viewBox="0 0 ${art ? '40 40' : '24 24'}">${art || shapes[name]}</svg>`
+  const size = art ? 40 : 24
+  return `<svg aria-hidden="true" class="${art ? 'drawing' : 'icon'}" width="${size}" height="${size}" fill="none" stroke="currentColor" viewBox="0 0 ${size} ${size}">${art || shapes[name]}</svg>`
 }

@@ -23,8 +23,10 @@ The site uses locally hosted Manrope and Inter fonts, with their licences in `as
 ## Editing
 
 1. Update service and contact data in [site/content.mjs](site/content.mjs). Shared templates and the client list are in [site/build.mjs](site/build.mjs). The line icons are in [site/icons.mjs](site/icons.mjs).
-2. Run `node site/build.mjs` from the project root to refresh all five HTML files. The generator uses Node's built-in file tools and has no package dependencies. CSS and browser JavaScript changes take effect without rebuilding.
+2. Run `node site/build.mjs` from the project root after editing the templates, CSS or browser JavaScript. Commit the refreshed HTML files alongside the changes. The generator versions the stylesheet and script URLs by content so returning visitors fetch the matching files.
 3. Keep the private RMC Data folder outside the published files. Sharing the deployment ZIP keeps recordings, original messages, project files and test captures private.
+
+The [previous design](previous/index.html) is a comparison copy of commit `ab45274` with its own styles and scripts. Its historical contact information and simulated enquiry form remain intact. The comparison pages ask search engines to skip indexing them.
 
 ## Generated image record
 
